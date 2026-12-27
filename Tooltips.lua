@@ -25,7 +25,7 @@ local function DecorateTooltip(tooltip)
     if cmp.isUpgrade then
         local vs = cmp.equippedLink and (" vs " .. cmp.equippedLink) or " (empty slot)"
         tooltip:AddLine(string_format(
-            "|cff3ee67a▲ Upgrade (+%.1f%% / +%.1f)|r |cffaaaaaa[%s]|r",
+            "|cff3ee67aUPGRADE (+%.1f%% / +%.1f)|r |cffaaaaaa[%s]|r",
             cmp.pct, cmp.delta, cmp.specName
         ))
         if not cmp.equippedLink then
@@ -34,7 +34,7 @@ local function DecorateTooltip(tooltip)
         tooltip:Show()
     elseif cmp.isDowngrade and ns.db.showDowngrades then
         tooltip:AddLine(string_format(
-            "|cffff6666▼ Downgrade (%.1f%% / %.1f)|r |cffaaaaaa[%s]|r",
+            "|cffff6666DOWNGRADE (%.1f%% / %.1f)|r |cffaaaaaa[%s]|r",
             cmp.pct, cmp.delta, cmp.specName
         ))
         tooltip:Show()

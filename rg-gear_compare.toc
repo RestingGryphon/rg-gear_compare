@@ -2,7 +2,7 @@
 ## Title: RG's Simple Gear Compare
 ## Notes: Compares bag, Auction House, and quest reward gear against equipped items using class/spec weights, and marks the highest vendor sell price reward when none is an upgrade.
 ## Author: Resting Gryphon
-## Version: 0.1.0
+## Version: 0.1.1
 ## IconTexture: Interface\Icons\INV_Misc_ArmorKit_17
 ## X-License: MIT
 ## SavedVariables: RGGearCompareDB

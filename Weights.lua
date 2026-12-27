@@ -80,3 +80,21 @@ ns.MAX_ARMOR_CLASS = {
     WARRIOR = 4, -- Plate at 40
     PALADIN = 4, -- Plate at 40
 }
+
+ns.USABLE_WEAPONS = {
+    WARRIOR = { [0]=true,[1]=true,[2]=true,[3]=true,[4]=true,[5]=true,[6]=true,[7]=true,[8]=true,[10]=true,[13]=true,[15]=true,[16]=true,[18]=true },
+    PALADIN = { [0]=true,[1]=true,[4]=true,[5]=true,[6]=true,[7]=true,[8]=true },
+    HUNTER  = { [0]=true,[1]=true,[2]=true,[3]=true,[6]=true,[7]=true,[8]=true,[10]=true,[13]=true,[15]=true,[16]=true,[18]=true },
+    ROGUE   = { [2]=true,[3]=true,[4]=true,[7]=true,[13]=true,[15]=true,[16]=true,[18]=true },
+    PRIEST  = { [4]=true,[10]=true,[15]=true,[19]=true },
+    SHAMAN  = { [0]=true,[1]=true,[4]=true,[5]=true,[10]=true,[13]=true,[15]=true },
+    MAGE    = { [7]=true,[10]=true,[15]=true,[19]=true },
+    WARLOCK = { [7]=true,[10]=true,[15]=true,[19]=true },
+    DRUID   = { [4]=true,[5]=true,[6]=true,[10]=true,[13]=true,[15]=true },
+}
+
+ns.CAN_USE_SHIELD = {
+    WARRIOR = true,
+    PALADIN = true,
+    SHAMAN  = true,
+}

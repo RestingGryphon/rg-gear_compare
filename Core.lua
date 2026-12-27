@@ -21,7 +21,7 @@ local DEFAULT_CHAT_FRAME = DEFAULT_CHAT_FRAME
 local issecretvalue = issecretvalue
 
 ns.ADDON_NAME = ADDON_NAME
-ns.VERSION = "0.1.0"
+ns.VERSION = "0.1.1"
 ns.PRINT_PREFIX = "|cff4ce67a[RG's Simple Gear Compare]|r "
 
 ns.DEFAULTS = {
@@ -121,13 +121,32 @@ end
 function ns.CanUseArmor(classID, subClassID)
     classID = ns.SafeNumber(classID)
     subClassID = ns.SafeNumber(subClassID)
-    if classID ~= 4 then
-        return true -- Not armor (weapons, rings, trinkets, cloaks)
-    end
-    if not subClassID or subClassID <= 1 or subClassID == 6 then
-        return true -- Misc / Cloth / Shield check handled separately
-    end
     local classFile = ns.GetPlayerClass()
+
+    -- Weapon usability check (prevents recommending Wands to Hunters, etc.)
+    if classID == 2 then
+        if subClassID == 20 then
+            return false -- Never score Fishing Poles as combat upgrades
+        end
+        local allowed = ns.USABLE_WEAPONS and ns.USABLE_WEAPONS[classFile]
+        if allowed and subClassID ~= nil then
+            return allowed[subClassID] == true
+        end
+        return true
+    end
+
+    if classID ~= 4 then
+        return true -- Rings, necks, trinkets, etc.
+    end
+    if not subClassID or subClassID <= 1 then
+        return true -- Misc / Cloth
+    end
+    if subClassID == 6 then
+        return ns.CAN_USE_SHIELD and ns.CAN_USE_SHIELD[classFile] == true
+    end
+    if subClassID >= 7 then
+        return true -- Relics (Librams/Idols/Totems)
+    end
     local maxArmor = ns.MAX_ARMOR_CLASS[classFile] or 4
     local lvl = ns.GetPlayerLevel()
     if lvl < 40 and maxArmor >= 3 then

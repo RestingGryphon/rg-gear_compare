@@ -82,9 +82,9 @@ function Badges.UpdateQuestRewards()
             if bestUpgradeIdx then
                 if i == bestUpgradeIdx then
                     local cmp = upgrades[i]
-                    GetOrCreateBadge(questBadges, i, btn, string_format("▲ +%.0f%%", cmp.pct), 0.25, 0.98, 0.48, "TOPRIGHT")
+                    GetOrCreateBadge(questBadges, i, btn, string_format("UP +%.0f%%", cmp.pct), 0.25, 0.98, 0.48, "TOPRIGHT")
                 elseif upgrades[i] then
-                    GetOrCreateBadge(questBadges, i, btn, "▲", 0.35, 0.92, 0.50, "TOPRIGHT")
+                    GetOrCreateBadge(questBadges, i, btn, "UP", 0.35, 0.92, 0.50, "TOPRIGHT")
                 end
             elseif i == bestSellIdx and bestSellPrice > 0 then
                 GetOrCreateBadge(questBadges, i, btn, "$ " .. ns.FormatMoney(bestSellPrice), 1.0, 0.85, 0.15, "TOPRIGHT")
@@ -115,7 +115,7 @@ function Badges.UpdateBagArrows()
                     if link then
                         local cmp = ns.CompareToEquipped(link)
                         if cmp and cmp.isUpgrade then
-                            GetOrCreateBadge(bagBadges, bag .. ":" .. slot, itemBtn, "▲", 0.25, 0.98, 0.48, "TOPRIGHT")
+                            GetOrCreateBadge(bagBadges, bag .. ":" .. slot, itemBtn, "UP", 0.25, 0.98, 0.48, "TOPRIGHT")
                         end
                     end
                 end
@@ -135,7 +135,7 @@ function Badges.UpdateBagArrows()
                 if link then
                     local cmp = ns.CompareToEquipped(link)
                     if cmp and cmp.isUpgrade then
-                        GetOrCreateBadge(bagBadges, bag .. ":" .. slot, btn, "▲", 0.25, 0.98, 0.48, "TOPRIGHT")
+                        GetOrCreateBadge(bagBadges, bag .. ":" .. slot, btn, "UP", 0.25, 0.98, 0.48, "TOPRIGHT")
                     end
                 end
             end
